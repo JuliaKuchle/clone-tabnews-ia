@@ -14,11 +14,10 @@ export default function Confetti() {
 
   useEffect(() => {
     if (done) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDone(true);
-      return;
-    }
-    const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
+    // Reduced motion: never measure, so `size` stays null and nothing renders.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const update = () =>
+      setSize({ width: window.innerWidth, height: window.innerHeight });
     update();
     window.addEventListener("resize", update, { passive: true });
     return () => window.removeEventListener("resize", update);

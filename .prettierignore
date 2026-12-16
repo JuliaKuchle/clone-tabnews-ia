@@ -1,0 +1,4 @@
+# Vendored agent skills (managed by skills-lock.json)
+.agents/
+.claude/
+skills-lock.json
